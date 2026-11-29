@@ -45,8 +45,14 @@ jobs:
       - name: Klucz podpisu
         env:
           WR_KEYSTORE_B64: ${{ secrets.WR_KEYSTORE_B64 }}
+          WR_KEY_PASSWORD: ${{ secrets.WR_KEY_PASSWORD }}
         run: |
-          if [ -n "$WR_KEYSTORE_B64" ]; then echo "$WR_KEYSTORE_B64" | base64 -d > android/app/release.jks; echo "podpis: stały klucz"; else echo "::warning::Brak sekretu WR_KEYSTORE_B64, APK podpisany kluczem debug"; fi
+          if [ -n "$WR_KEYSTORE_B64" ]; then
+            echo "$WR_KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > android/app/release.jks
+            PW=$(printf '%s' "$WR_KEY_PASSWORD" | tr -d ' \r\n')
+            keytool -list -keystore android/app/release.jks -storepass "$PW" -alias weebradar >/dev/null || { echo "::error::Hasło WR_KEY_PASSWORD nie pasuje do klucza WR_KEYSTORE_B64"; exit 1; }
+            echo "podpis: stały klucz"
+          else echo "::warning::Brak sekretu WR_KEYSTORE_B64, APK podpisany kluczem debug"; fi
       - run: flutter build apk --release --flavor full
         env:
           WR_KEY_PASSWORD: ${{ secrets.WR_KEY_PASSWORD }}

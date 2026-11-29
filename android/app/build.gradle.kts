@@ -55,9 +55,11 @@ android {
         if (releaseKey.exists()) {
             create("release") {
                 storeFile = releaseKey
-                storePassword = System.getenv("WR_KEY_PASSWORD")
+                // trim(): wklejony sekret często ma na końcu spację albo nową linię
+                val pw = System.getenv("WR_KEY_PASSWORD")?.trim()
+                storePassword = pw
                 keyAlias = "weebradar"
-                keyPassword = System.getenv("WR_KEY_PASSWORD")
+                keyPassword = pw
             }
         }
     }
