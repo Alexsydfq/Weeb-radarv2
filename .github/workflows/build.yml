@@ -37,10 +37,20 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      # Stały klucz podpisu (sekrety WR_KEYSTORE_B64 i WR_KEY_PASSWORD). Bez sekretów build idzie dalej na kluczu debug.
+      - name: Klucz podpisu
+        env:
+          WR_KEYSTORE_B64: ${{ secrets.WR_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$WR_KEYSTORE_B64" ]; then echo "$WR_KEYSTORE_B64" | base64 -d > android/app/release.jks; echo "podpis: stały klucz"; else echo "::warning::Brak sekretu WR_KEYSTORE_B64, APK podpisany kluczem debug"; fi
       - run: flutter build apk --release --flavor full
+        env:
+          WR_KEY_PASSWORD: ${{ secrets.WR_KEY_PASSWORD }}
       - run: mv build/app/outputs/flutter-apk/app-full-release.apk WeebRadar-android.apk
       # Wydanie dla znajomych: neutralne, tylko do czytania (lib/edition.dart).
       - run: flutter build apk --release --flavor friends --dart-define=EDITION=friends
+        env:
+          WR_KEY_PASSWORD: ${{ secrets.WR_KEY_PASSWORD }}
       - run: mv build/app/outputs/flutter-apk/app-friends-release.apk RadarKoncertow-android.apk
       - uses: actions/upload-artifact@v4
         with:

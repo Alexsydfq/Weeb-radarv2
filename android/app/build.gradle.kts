@@ -47,11 +47,24 @@ android {
         }
     }
 
+    // Stały klucz wydania z sekretów repo (CI zapisuje go do android/app/release.jks).
+    // Bez niego APK dostawał przy każdym buildzie inny klucz debug i Android nie
+    // pozwalał zaktualizować apki bez odinstalowania. Lokalnie bez pliku: klucz debug.
+    val releaseKey = file("release.jks")
+    signingConfigs {
+        if (releaseKey.exists()) {
+            create("release") {
+                storeFile = releaseKey
+                storePassword = System.getenv("WR_KEY_PASSWORD")
+                keyAlias = "weebradar"
+                keyPassword = System.getenv("WR_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (releaseKey.exists()) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
         }
     }
 }
