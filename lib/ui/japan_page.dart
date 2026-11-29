@@ -12,7 +12,7 @@ import 'widgets/unread.dart';
 
 enum _Scope { spotify, forYou, all }
 
-/// Japonia i Korea osobno: koncerty, fesy i lajwy VTuberów, na które warto kiedyś polecieć.
+/// Azja osobno (Japonia, Korea, Singapur…): koncerty, fesy i lajwy VTuberów, na które warto kiedyś polecieć.
 /// Nie miesza się z Radarem Europy.
 class JapanPage extends StatefulWidget {
   const JapanPage({super.key});
@@ -66,11 +66,11 @@ class _JapanPageState extends State<JapanPage> {
             padding: const EdgeInsets.only(left: 4),
             child: Row(
               children: [
-                const Text('🇯🇵🇰🇷', style: TextStyle(fontSize: 26)),
+                const Text('🇯🇵🇰🇷🇸🇬', style: TextStyle(fontSize: 26)),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Japonia i Korea',
+                    'Azja',
                     style: theme.textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.w900),
                   ),
                 ),
@@ -81,8 +81,8 @@ class _JapanPageState extends State<JapanPage> {
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 4, 4, 12),
             child: Text(
-              'Lajwy, fesy i koncerty VTuberów oraz vocaloidu w Japonii i Korei. Do śledzenia i planowania wyjazdu, '
-              'osobno od Europy.',
+              'Lajwy, fesy, konwenty i koncerty VTuberów oraz vocaloidu w Japonii, Korei i reszcie Azji (np. AFA Singapur). '
+              'Do śledzenia i planowania wyjazdu, osobno od Europy.',
               style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
           ),

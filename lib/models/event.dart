@@ -1,5 +1,6 @@
-/// Kraje zakładki „Japonia i Korea” (pole region albo wszystkie przystanki).
-const asiaCodes = <String>{'JP', 'KR'};
+/// Kraje zakładki „Azja” (pole region albo wszystkie przystanki): Japonia, Korea i reszta Azji
+/// (np. AFA Singapur). Drogie wyjazdy, więc nigdy nie trafiają do Radaru Europy.
+const asiaCodes = <String>{'JP', 'KR', 'CN', 'TW', 'HK', 'SG', 'TH', 'MY', 'ID', 'PH', 'VN'};
 
 /// Jeden przystanek trasy (albo jedyny termin koncertu).
 class EventStop {
@@ -86,7 +87,7 @@ class RadarEvent {
   /// Godziny setów z timetable'u: artysta z line-upu → np. „sob. 21:00–22:00”.
   final Map<String, String> setTimes;
 
-  /// Region z feedu: "JP" (Japonia) albo "KR" (Korea Płd.) trafia do osobnej zakładki, inaczej Europa.
+  /// Region z feedu: "JP", "KR", "SG" i inne kraje z [asiaCodes] trafiają do zakładki Azja, inaczej Europa.
   final String? region;
 
   const RadarEvent({
@@ -117,7 +118,7 @@ class RadarEvent {
     this.setTimes = const {},
   });
 
-  /// Wydarzenie w Japonii albo Korei: do śledzenia, nie do Radaru Europy.
+  /// Wydarzenie w Azji (Japonia, Korea, Singapur…): do śledzenia, nie do Radaru Europy.
   bool get isJapan =>
       asiaCodes.contains(region?.toUpperCase()) ||
       (stops.isNotEmpty && stops.every((s) => asiaCodes.contains(s.cc.toUpperCase())));

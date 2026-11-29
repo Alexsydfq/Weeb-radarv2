@@ -473,6 +473,10 @@ const countryNames = <String, String>{
   'EE': 'Estonia',
   'JP': 'Japonia',
   'KR': 'Korea Płd.',
+  'CN': 'Chiny',
+  'TW': 'Tajwan',
+  'HK': 'Hongkong',
+  'SG': 'Singapur',
   'US': 'USA',
 };
 
