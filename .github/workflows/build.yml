@@ -6,6 +6,10 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      release:
+        description: "Wersja do wydania jako szkic (np. v1.5.1); puste = sam build"
+        default: ""
 
 permissions:
   contents: write
@@ -91,7 +95,7 @@ jobs:
           path: RadarKoncertow-windows.zip
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release != '')
     needs: [android, windows]
     runs-on: ubuntu-latest
     steps:
@@ -102,6 +106,8 @@ jobs:
         with:
           # Szkic: widzi go tylko Awex (zalogowany), repo zostaje publiczne.
           draft: true
+          tag_name: ${{ inputs.release || github.ref_name }}
+          target_commitish: ${{ github.sha }}
           files: |
             WeebRadar-android.apk
             WeebRadar-windows.zip
